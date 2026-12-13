@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nox Studios | FolioVerge</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent: #00ff9d;
+            --accent-hover: #00cc7d;
+            --border: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            margin-top: 1rem;
+        }
+
+        .profiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.2);
+            border-color: var(--accent);
+        }
+
+        .profile-card h2 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .profile-card a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            border: 1px solid var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-card a:hover {
+            background-color: var(--accent);
+            color: var(--bg-color);
+        }
+
+        .payment-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 4rem;
+        }
+
+        .payment-section h2 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .payment-step {
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-step h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-step p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Glitch Effect for Title */
+        @keyframes glitch {
+            0% { text-shadow: 2px 2px var(--accent), -2px -2px #ff00ff; }
+            25% { text-shadow: -2px 2px var(--accent), 2px -2px #ff00ff; }
+            50% { text-shadow: 2px -2px var(--accent), -2px 2px #ff00ff; }
+            75% { text-shadow: -2px -2px var(--accent), 2px 2px #ff00ff; }
+            100% { text-shadow: 2px 2px var(--accent), -2px -2px #ff00ff; }
+        }
+
+        h1.glitch {
+            animation: glitch 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="glitch">Nox Studios</h1>
+            <p class="subtitle">Game Development & Web Innovation</p>
+        </header>
+
+        <section class="profiles">
+            <div class="profile-card">
+                <h2>Nox Studios (user0224666)</h2>
+                <p>Owner of SignalForgeStudios. Game/Web Developer.</p>
+                <p><strong>Focus:</strong> Nox Engine, ChatterBot AI, Platformerz.</p>
+                <a href="https://github.com/user0224666" target="_blank">View Profile</a>
+            </div>
+
+            <div class="profile-card">
+                <h2>Inegmat</h2>
+                <p>Software Developer. Building the future of code.</p>
+                <p><strong>Focus:</strong> Core development and infrastructure.</p>
+                <a href="https://github.com/Inegmat" target="_blank">View Profile</a>
+            </div>
+        </section>
+
+        <section class="payment-section">
+            <h2>Payment Implementation Strategy</h2>
+            <div class="payment-step">
+                <h3>1. MetaMask SDK Integration</h3>
+                <p>We use the official MetaMask SDK to inject wallet functionality directly into the app. This allows users to sign transactions without leaving the interface.</p>
+            </div>
+            <div class="payment-step">
+                <h3>2. Polygon Network (MATIC)</h3>
+                <p>Payments are processed on the Polygon network for near-zero gas fees and instant confirmation. We accept USDC as the primary currency.</p>
+            </div>
+            <div class="payment-step">
+                <h3>3. In-App Wallet Connection</h3>
+                <p>When a user clicks "Buy," a secure popup appears within the game/app. The user signs the transaction using their existing MetaMask credentials.</p>
+            </div>
+            <div class="payment-step">
+                <h3>4. Automatic Split Logic</h3>
+                <p>A smart contract or backend script automatically routes funds: 40% to each developer's wallet and 20% to the project Treasury.</p>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 Nox Studios. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        // Simple interaction for the profile cards
+        document.querySelectorAll('.profile-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const link = card.querySelector('a');
+                window.open(link.href, '_blank');
+            });
+        });
+
+        console.log('Nox Studios Website Loaded');
+        console.log('Payment Module: Ready for MetaMask SDK integration');
+    </script>
+</body>
+</html>
