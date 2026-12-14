@@ -4,8 +4,8 @@ import './style.css'
 // CONFIG – QR codes
 // ============================================================
 const QR_PATHS = {
-  crypto: '/qrcodes/user0224666_qr.webp',
-  payment: '/qrcodes/Inegmat_qr.webp',
+  crypto: './qrcodes/user0224666_qr.webp',
+  payment: './qrcodes/Inegmat_qr.webp',
 }
 
 // ============================================================
