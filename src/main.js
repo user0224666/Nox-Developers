@@ -5,7 +5,6 @@ import './style.css'
 // ============================================================
 const QR_PATHS = {
   crypto: './qrcodes/user0224666_qr.webp',
-  payment: './qrcodes/Inegmat_qr.webp',
 }
 
 // ============================================================
@@ -15,7 +14,8 @@ const translations = {
   en: {
     badge: 'GitHub Showcase',
     title: 'Nox Studios × Inegmat',
-    subtitle: 'Dark-themed profile hub for our open-source work, games, and tools.',
+    subtitle:
+      'Our mission is to prove to everyone that anyone can achieve something significant, and to help anyone who wants to create something new to do so without fear.',
     viewOnGithub: 'View on GitHub',
     website: 'Website',
     followers: 'Followers',
@@ -24,23 +24,17 @@ const translations = {
     popularRepos: 'Popular Repositories',
     noRepos: 'No public repositories yet.',
     supportTitle: 'Support the Projects',
-    supportText: 'Prefer crypto or a quick payment link? Scan a QR below.',
+    supportText: 'We use crypto, not cash.',
     cryptoTitle: 'Crypto / Wallet',
-    cryptoSubtitle: 'BTC · ETH · SOL · etc.',
-    paymentTitle: 'Payment App',
-    paymentSubtitle: 'Cash App · Venmo · PayPal · Stripe',
-    howtoTitle: 'How to implement real payments',
-    howto1: '<strong>Simple QR route</strong> — Generate a QR for your wallet address or payment app link. Put the image in <code>public/qrcodes/</code>.',
-    howto2: '<strong>Stripe Checkout</strong> — Create a product in the Stripe Dashboard. Use Payment Links (easiest) or Checkout Sessions.',
-    howto3: '<strong>PayPal / Cash App / Venmo</strong> — Just generate a QR of your payment link.',
-    howto4: '<strong>Security</strong> — Never put secret API keys in frontend code.',
+    cryptoSubtitle: '',
     footer: 'Built with Vite',
-    langBtn: 'RU'
+    langBtn: 'RU',
   },
   ru: {
     badge: 'Витрина GitHub',
     title: 'Nox Studios × Inegmat',
-    subtitle: 'Тёмная витрина наших профилей GitHub, игр и инструментов.',
+    subtitle:
+      'Наша миссия — доказать каждому, что любой может добиться чего-то значимого, и помочь тем, кто хочет создать что-то новое, делать это без страха.',
     viewOnGithub: 'Смотреть на GitHub',
     website: 'Сайт',
     followers: 'Подписчики',
@@ -49,19 +43,12 @@ const translations = {
     popularRepos: 'Популярные репозитории',
     noRepos: 'Публичных репозиториев пока нет.',
     supportTitle: 'Поддержать проекты',
-    supportText: 'Предпочитаете крипту или быстрый платёж? Отсканируйте QR ниже.',
+    supportText: 'Мы используем крипту, а не наличные.',
     cryptoTitle: 'Крипто / Кошелёк',
-    cryptoSubtitle: 'BTC · ETH · SOL · и др.',
-    paymentTitle: 'Платёжное приложение',
-    paymentSubtitle: 'Cash App · Venmo · PayPal · Stripe',
-    howtoTitle: 'Как реализовать оплату',
-    howto1: '<strong>Простой QR</strong> — Сгенерируйте QR-код адреса кошелька или ссылки на оплату. Положите картинку в <code>public/qrcodes/</code>.',
-    howto2: '<strong>Stripe Checkout</strong> — Создайте товар в панели Stripe. Используйте Payment Links (самый простой способ) или Checkout Sessions.',
-    howto3: '<strong>PayPal / Cash App / Venmo</strong> — Просто сделайте QR-код вашей платёжной ссылки.',
-    howto4: '<strong>Безопасность</strong> — Никогда не храните секретные ключи API в коде фронтенда.',
+    cryptoSubtitle: '',
     footer: 'Сделано на Vite',
-    langBtn: 'EN'
-  }
+    langBtn: 'EN',
+  },
 }
 
 let currentLang = localStorage.getItem('lang') || 'en'
@@ -72,11 +59,11 @@ const profiles = [
     name: 'Nox Studios',
     role: {
       en: 'Game / Web Developer · Owner of SignalForgeStudios',
-      ru: 'Разработчик игр и веб-приложений · Владелец SignalForgeStudios'
+      ru: 'Разработчик игр и веб-приложений · Владелец SignalForgeStudios',
     },
     bio: {
       en: 'Building games, engines, AI chat tools, and creative software. Focused on local-first experiences and open-source game tech.',
-      ru: 'Создаём игры, движки, ИИ-чат-инструменты и креативное ПО. Фокус на локальных решениях и open-source технологиях.'
+      ru: 'Создаём игры, движки, ИИ-чат-инструменты и креативное ПО. Фокус на локальных решениях и open-source технологиях.',
     },
     avatar: 'https://github.com/user0224666.png',
     website: 'https://nox.taild27a0e.ts.net/',
@@ -93,11 +80,11 @@ const profiles = [
     name: 'Inegmat',
     role: {
       en: 'Developer',
-      ru: 'Разработчик'
+      ru: 'Разработчик',
     },
     bio: {
       en: 'New profile. Building cool things.',
-      ru: 'Новый профиль. Создаём крутые вещи.'
+      ru: 'Новый профиль. Создаём крутые вещи.',
     },
     avatar: 'https://github.com/Inegmat.png',
     website: null,
@@ -191,7 +178,7 @@ function createQRCard(title, subtitle, pathKey) {
         }
       </div>
       <h3>${title}</h3>
-      <p>${subtitle}</p>
+      ${subtitle ? `<p>${subtitle}</p>` : ''}
     </div>
   `
 }
@@ -216,18 +203,7 @@ function render() {
       <p>${t('supportText')}</p>
       <div class="qr-grid">
         ${createQRCard(t('cryptoTitle'), t('cryptoSubtitle'), 'crypto')}
-        ${createQRCard(t('paymentTitle'), t('paymentSubtitle'), 'payment')}
       </div>
-    </section>
-
-    <section class="howto">
-      <h2>${t('howtoTitle')}</h2>
-      <ol>
-        <li>${t('howto1')}</li>
-        <li>${t('howto2')}</li>
-        <li>${t('howto3')}</li>
-        <li>${t('howto4')}</li>
-      </ol>
     </section>
 
     <footer class="footer">
