@@ -1,5 +1,3 @@
-import './style.css'
-
 // ============================================================
 // CONFIG – QR codes
 // ============================================================
@@ -29,6 +27,20 @@ const translations = {
     cryptoSubtitle: '',
     footer: 'Built with Vite',
     langBtn: 'RU',
+    navHome: 'Home',
+    navProjects: 'Projects',
+    navSupport: 'Support',
+    projectsTitle: 'Projects',
+    noxEngineTitle: 'Nox Engine',
+    noxEngineDesc:
+      'A local-first game engine focused on real-time tools, performance, and creative freedom. Built by Nox Studios.',
+    evolvedTitle: "How much we've evolved",
+    evolvedSubtitle: 'From early prototypes to the current vision of Nox Engine.',
+    download: 'Download',
+    version: 'Version',
+    nev1: 'NEV1 — Early Prototype',
+    nev2: 'NEV2 — Core Systems',
+    nev3: 'NEV3 — Current Build',
   },
   ru: {
     badge: 'Витрина GitHub',
@@ -48,10 +60,25 @@ const translations = {
     cryptoSubtitle: '',
     footer: 'Сделано на Vite',
     langBtn: 'EN',
+    navHome: 'Главная',
+    navProjects: 'Проекты',
+    navSupport: 'Поддержка',
+    projectsTitle: 'Проекты',
+    noxEngineTitle: 'Nox Engine',
+    noxEngineDesc:
+      'Локальный игровой движок, ориентированный на инструменты реального времени, производительность и творческую свободу. Создан Nox Studios.',
+    evolvedTitle: 'Как далеко мы продвинулись',
+    evolvedSubtitle: 'От ранних прототипов до текущего видения Nox Engine.',
+    download: 'Скачать',
+    version: 'Версия',
+    nev1: 'NEV1 — Ранний прототип',
+    nev2: 'NEV2 — Основные системы',
+    nev3: 'NEV3 — Текущая сборка',
   },
 }
 
 let currentLang = localStorage.getItem('lang') || 'en'
+let currentSection = localStorage.getItem('section') || 'home'
 
 const profiles = [
   {
@@ -183,8 +210,8 @@ function createQRCard(title, subtitle, pathKey) {
   `
 }
 
-function render() {
-  document.querySelector('#app').innerHTML = `
+function createHomeSection() {
+  return `
     <header class="header">
       <div class="header-top">
         <div class="badge">${t('badge')}</div>
@@ -197,30 +224,213 @@ function render() {
     <section class="profiles">
       ${profiles.map(createProfileCard).join('')}
     </section>
+  `
+}
+
+function createProjectsSection() {
+  return `
+    <header class="section-header">
+      <div class="badge">${t('projectsTitle')}</div>
+      <h1>${t('noxEngineTitle')}</h1>
+      <p>${t('noxEngineDesc')}</p>
+    </header>
+
+    <div class="evolution-section">
+      <div class="evolution-header">
+        <h2>${t('evolvedTitle')}</h2>
+        <p>${t('evolvedSubtitle')}</p>
+      </div>
+
+      <div class="evolution-scroll" id="evolution-scroll">
+        <div class="evolution-sticky">
+          <div class="engine-preview" id="engine-preview">
+            <div class="engine-window">
+              <div class="engine-titlebar">
+                <div class="engine-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="engine-title">Nox Engine</span>
+                <div class="engine-version" id="engine-version-label">NEV1</div>
+              </div>
+              <div class="engine-viewport">
+                <img src="./images/NEV1.png" alt="Nox Engine Version 1" class="engine-img active" data-version="1" />
+                <img src="./images/NEV2.png" alt="Nox Engine Version 2" class="engine-img" data-version="2" />
+                <img src="./images/NEV3.png" alt="Nox Engine Version 3" class="engine-img" data-version="3" />
+              </div>
+            </div>
+            <div class="version-caption" id="version-caption">${t('nev1')}</div>
+          </div>
+        </div>
+
+        <!-- Spacer panels that drive the scroll progress -->
+        <div class="scroll-panel" data-version="1"></div>
+        <div class="scroll-panel" data-version="2"></div>
+        <div class="scroll-panel" data-version="3"></div>
+      </div>
+
+      <div class="download-area">
+        <a class="btn btn-primary btn-lg" href="https://github.com/user0224666" target="_blank" rel="noopener">
+          ${t('download')} Nox Engine
+        </a>
+        <p class="download-note">Latest public builds & source available on GitHub</p>
+      </div>
+    </div>
+  `
+}
+
+function createSupportSection() {
+  return `
+    <header class="section-header">
+      <div class="badge">${t('supportTitle')}</div>
+      <h1>${t('supportTitle')}</h1>
+      <p>${t('supportText')}</p>
+    </header>
 
     <section class="support-section">
-      <h2>${t('supportTitle')}</h2>
-      <p>${t('supportText')}</p>
       <div class="qr-grid">
         ${createQRCard(t('cryptoTitle'), t('cryptoSubtitle'), 'crypto')}
       </div>
     </section>
+  `
+}
 
-    <footer class="footer">
-      <p>
-        ${t('footer')} ·
-        <a href="https://github.com/user0224666" target="_blank" rel="noopener">user0224666</a>
-        ·
-        <a href="https://github.com/Inegmat" target="_blank" rel="noopener">Inegmat</a>
-      </p>
-    </footer>
+function render() {
+  const contentMap = {
+    home: createHomeSection,
+    projects: createProjectsSection,
+    support: createSupportSection,
+  }
+
+  document.querySelector('#app').innerHTML = `
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-text">Nox</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item ${currentSection === 'home' ? 'active' : ''}" data-section="home">
+          <span class="nav-icon">⌂</span>
+          <span>${t('navHome')}</span>
+        </button>
+        <button class="nav-item ${currentSection === 'projects' ? 'active' : ''}" data-section="projects">
+          <span class="nav-icon">◆</span>
+          <span>${t('navProjects')}</span>
+        </button>
+        <button class="nav-item ${currentSection === 'support' ? 'active' : ''}" data-section="support">
+          <span class="nav-icon">✦</span>
+          <span>${t('navSupport')}</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="lang-toggle" class="lang-btn">${t('langBtn')}</button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      ${contentMap[currentSection]()}
+      <footer class="footer">
+        <p>
+          ${t('footer')} ·
+          <a href="https://github.com/user0224666" target="_blank" rel="noopener">user0224666</a>
+          ·
+          <a href="https://github.com/Inegmat" target="_blank" rel="noopener">Inegmat</a>
+        </p>
+      </footer>
+    </main>
   `
 
+  // Nav handlers
+  document.querySelectorAll('.nav-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentSection = btn.dataset.section
+      localStorage.setItem('section', currentSection)
+      render()
+    })
+  })
+
+  // Lang toggle
   document.getElementById('lang-toggle').addEventListener('click', () => {
     currentLang = currentLang === 'en' ? 'ru' : 'en'
     localStorage.setItem('lang', currentLang)
     render()
   })
+
+  // Evolution scroll logic (only on projects section)
+  if (currentSection === 'projects') {
+    initEvolutionScroll()
+  }
+}
+
+function initEvolutionScroll() {
+  const scrollContainer = document.getElementById('evolution-scroll')
+  if (!scrollContainer) return
+
+  const imgs = scrollContainer.querySelectorAll('.engine-img')
+  const caption = document.getElementById('version-caption')
+  const versionLabel = document.getElementById('engine-version-label')
+
+  const captions = [t('nev1'), t('nev2'), t('nev3')]
+  const labels = ['NEV1', 'NEV2', 'NEV3']
+
+  let current = 0
+
+  const updateVersion = (index) => {
+    if (index === current) return
+
+    // Mark the current one as "prev" so it flips out
+    imgs.forEach((img, i) => {
+      img.classList.remove('active', 'prev')
+      if (i === current) {
+        img.classList.add('prev')
+      }
+    })
+
+    // Next frame: bring the new one in
+    requestAnimationFrame(() => {
+      imgs.forEach((img, i) => {
+        if (i === index) {
+          img.classList.add('active')
+        }
+      })
+    })
+
+    current = index
+    if (caption) caption.textContent = captions[index]
+    if (versionLabel) versionLabel.textContent = labels[index]
+  }
+
+  // Use IntersectionObserver on the spacer panels
+  const panels = scrollContainer.querySelectorAll('.scroll-panel')
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const v = parseInt(entry.target.dataset.version, 10) - 1
+          updateVersion(v)
+        }
+      })
+    },
+    {
+      root: null,
+      rootMargin: '-40% 0px -40% 0px',
+      threshold: 0,
+    }
+  )
+
+  panels.forEach((p) => observer.observe(p))
+
+  // Continuous scroll progress fallback
+  const onScroll = () => {
+    const rect = scrollContainer.getBoundingClientRect()
+    const total = scrollContainer.offsetHeight - window.innerHeight
+    if (total <= 0) return
+    const progress = Math.min(1, Math.max(0, -rect.top / total))
+    const idx = Math.min(2, Math.floor(progress * 3))
+    updateVersion(idx)
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
 }
 
 render()
