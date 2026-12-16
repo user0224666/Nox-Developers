@@ -213,10 +213,7 @@ function createQRCard(title, subtitle, pathKey) {
 function createHomeSection() {
   return `
     <header class="header">
-      <div class="header-top">
-        <div class="badge">${t('badge')}</div>
-        <button id="lang-toggle" class="lang-btn">${t('langBtn')}</button>
-      </div>
+      <div class="badge">${t('badge')}</div>
       <h1>${t('title')}</h1>
       <p>${t('subtitle')}</p>
     </header>
@@ -262,7 +259,6 @@ function createProjectsSection() {
           </div>
         </div>
 
-        <!-- Spacer panels that drive the scroll progress -->
         <div class="scroll-panel" data-version="1"></div>
         <div class="scroll-panel" data-version="2"></div>
         <div class="scroll-panel" data-version="3"></div>
@@ -348,14 +344,16 @@ function render() {
     })
   })
 
-  // Lang toggle
-  document.getElementById('lang-toggle').addEventListener('click', () => {
-    currentLang = currentLang === 'en' ? 'ru' : 'en'
-    localStorage.setItem('lang', currentLang)
-    render()
-  })
+  // Language toggle (only one button now)
+  const langBtn = document.getElementById('lang-toggle')
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ru' : 'en'
+      localStorage.setItem('lang', currentLang)
+      render()
+    })
+  }
 
-  // Evolution scroll logic (only on projects section)
   if (currentSection === 'projects') {
     initEvolutionScroll()
   }
@@ -377,20 +375,14 @@ function initEvolutionScroll() {
   const updateVersion = (index) => {
     if (index === current) return
 
-    // Mark the current one as "prev" so it flips out
     imgs.forEach((img, i) => {
       img.classList.remove('active', 'prev')
-      if (i === current) {
-        img.classList.add('prev')
-      }
+      if (i === current) img.classList.add('prev')
     })
 
-    // Next frame: bring the new one in
     requestAnimationFrame(() => {
       imgs.forEach((img, i) => {
-        if (i === index) {
-          img.classList.add('active')
-        }
+        if (i === index) img.classList.add('active')
       })
     })
 
@@ -399,7 +391,6 @@ function initEvolutionScroll() {
     if (versionLabel) versionLabel.textContent = labels[index]
   }
 
-  // Use IntersectionObserver on the spacer panels
   const panels = scrollContainer.querySelectorAll('.scroll-panel')
   const observer = new IntersectionObserver(
     (entries) => {
@@ -410,16 +401,11 @@ function initEvolutionScroll() {
         }
       })
     },
-    {
-      root: null,
-      rootMargin: '-40% 0px -40% 0px',
-      threshold: 0,
-    }
+    { root: null, rootMargin: '-40% 0px -40% 0px', threshold: 0 }
   )
 
   panels.forEach((p) => observer.observe(p))
 
-  // Continuous scroll progress fallback
   const onScroll = () => {
     const rect = scrollContainer.getBoundingClientRect()
     const total = scrollContainer.offsetHeight - window.innerHeight
